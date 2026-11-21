@@ -1,0 +1,6 @@
+*.o
+inventory
+inventory.exe
+products.txt
+transactions.txt
+sample_data/
