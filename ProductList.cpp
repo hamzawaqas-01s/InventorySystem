@@ -157,7 +157,7 @@ ProductNode* ProductList::mergeSortList(ProductNode* head, SortField f, bool asc
     return mergeLists(head, second, f, asc);
 }
 
-void ProductList::sort(SortFie+ld field, bool ascending) {
+void ProductList::sort(SortField field, bool ascending) {
     head_ = mergeSortList(head_, field, ascending);
     tail_ = head_;                                    // re-find the tail after relinking
     while (tail_ && tail_->next) tail_ = tail_->next;

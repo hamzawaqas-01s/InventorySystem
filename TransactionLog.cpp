@@ -1,4 +1,4 @@
-*// TransactionLog.cpp
+// TransactionLog.cpp
 #include "TransactionLog.h"
 
 const char* txnTypeToString(TxnType t) {
