@@ -3,6 +3,7 @@
 #include "Inventory.h"
 #include "Reports.h"
 #include "InputUtils.h"
+#include "MenuGUI.h"
 
 using namespace std;
 using namespace InputUtils;
@@ -162,11 +163,19 @@ static void handleHistory(Inventory& inv) {
     } else err("Invalid choice. Please select 1 or 2.");
 }
 
+// In graphical-menu mode: keep the console output visible until the user is ready to go back.
+static void returnToMenu() {
+    string dummy;
+    readLine("\n  Press Enter to return to the main menu...", dummy);
+}
+
 int main(int argc, char* argv[]) {
-    string dir; bool echo = false;
+    string dir; bool echo = false, textMenu = false;
     for (int i = 1; i < argc; ++i) {
         string a = argv[i];
-        if (a == "--echo") echo = true; else dir = a;
+        if (a == "--echo") echo = true;
+        else if (a == "--console") textMenu = true;      // force the old text menu
+        else dir = a;
     }
     setEcho(echo);
 
@@ -181,14 +190,22 @@ int main(int argc, char* argv[]) {
     if (s.skippedLines > 0)
         cout << "Warning: " << s.skippedLines << " invalid or duplicate line(s) in the data files were skipped.\n";
 
+    // Graphical menu on Windows; the text menu is kept for --echo (test runner) / --console.
+    bool useGui = MenuGUI::available() && !echo && !textMenu;
+
     while (true) {
-        printMenu();
-        string line;
-        if (!readLine("Enter your choice: ", line)) break;
         long long choice;
-        if (!parseInteger(line, choice) || choice < 0 || choice > 10) {
-            err("Invalid choice. Please enter a number between 0 and 10.");
-            continue;
+        if (useGui) {
+            choice = MenuGUI::showMainMenu();
+            cout << endl;
+        } else {
+            printMenu();
+            string line;
+            if (!readLine("Enter your choice: ", line)) break;
+            if (!parseInteger(line, choice) || choice < 0 || choice > 10) {
+                err("Invalid choice. Please enter a number between 0 and 10.");
+                continue;
+            }
         }
         if (choice == 0) break;
         switch (choice) {
@@ -203,6 +220,7 @@ int main(int argc, char* argv[]) {
             case 9:  Reports::printLowStockReport(inv);  break;
             case 10: handleHistory(inv);                break;
         }
+        if (useGui && !isEof()) returnToMenu();
         if (isEof()) break;
     }
 

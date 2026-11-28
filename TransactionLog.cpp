@@ -1,11 +1,11 @@
-// TransactionLog.cpp
+*// TransactionLog.cpp
 #include "TransactionLog.h"
 
 const char* txnTypeToString(TxnType t) {
     switch (t) {
         case TXN_OPENING: return "OPENING";
         case TXN_IN:      return "STOCK-IN";
-        case TXN_OUT:     return "STOCK-OUT";
+        case TXN_OUT:     return "STOCK-OUT";   
         case TXN_ADJUST:  return "ADJUST";
     }
     return "UNKNOWN";

@@ -17,6 +17,7 @@ levels and stock transactions using linked lists, searching/sorting algorithms a
 ## Project structure
 ```
 main.cpp            menu and user interaction
+MenuGUI.h/.cpp      graphical main menu (Win32, no extra libraries)
 Inventory.h/.cpp    business rules, validation, stock transactions, file load/save
 ProductList.h/.cpp  singly linked list + linear/binary search + merge sort
 TransactionLog.h/.cpp  linked list of stock transactions
@@ -38,7 +39,8 @@ or `g++ -std=c++11 -o inventory *.cpp`
 
 **Visual Studio:** Create an empty C++ Console project, add all files (Add > Existing Item), Build > Run.
 
-Optional arguments: `inventory <data_folder> [--echo]` (`--echo` repeats typed input - used by the test runner).
+Optional arguments: `inventory <data_folder> [--echo] [--console]` (`--echo` repeats typed input - used by the test runner and
+selects the text menu; `--console` forces the old text menu instead of the graphical one).
 
 ## Data files
 `products.txt`: `id|name|quantity|price|reorderLevel`
