@@ -1,17 +1,21 @@
-// MenuGUI.h - Graphical main menu (Win32). Only the menu is graphical; every
-//             operation still runs in the console exactly as before.
+// MenuGUI.h - Complete graphical interface (Win32): main menu, forms and tables.
+//             The inventory logic is NOT duplicated: every button calls the same
+//             Inventory / ProductList / Reports code that the console menu uses.
 #ifndef MENUGUI_H
 #define MENUGUI_H
 
+#include <string>
+
+class Inventory;
+
 namespace MenuGUI {
-    // True when a graphical menu can be shown (Windows builds only).
+    // True when the graphical interface can be used (Windows builds only).
     bool available();
 
-    // Shows the main menu window and waits for the user to click an option.
-    // Returns the same number the old text menu used:
-    //   1-5 product management, 6-7 stock-in / stock-out, 8-10 reports,
-    //   0 = Save and Exit (also returned when the window is closed with the X button).
-    int showMainMenu();
+    // Runs the whole application window. Returns when the user clicks "Save and Exit"
+    // (or closes the window). 'welcome' is shown in the status line at start-up.
+    // Data is saved by the caller afterwards (inv.save()), exactly like the text menu.
+    void run(Inventory& inv, const std::string& welcome);
 }
 
 #endif

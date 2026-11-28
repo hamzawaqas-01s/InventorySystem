@@ -17,7 +17,7 @@ levels and stock transactions using linked lists, searching/sorting algorithms a
 ## Project structure
 ```
 main.cpp            menu and user interaction
-MenuGUI.h/.cpp      graphical main menu (Win32, no extra libraries)
+MenuGUI.h/.cpp      graphical interface: sidebar menu, forms and tables (Win32, no extra libraries)
 Inventory.h/.cpp    business rules, validation, stock transactions, file load/save
 ProductList.h/.cpp  singly linked list + linear/binary search + merge sort
 TransactionLog.h/.cpp  linked list of stock transactions
